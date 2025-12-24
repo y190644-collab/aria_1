@@ -1,0 +1,23 @@
+#!/bin/bash
+#PBS -S /bin/bash
+# 作业名
+#PBS -N integrated_train
+# A100队列
+#PBS -q ai
+# 合并输出和错误日志
+#PBS -j oe
+# 资源申请：1块A100、16核CPU、32GB内存，运行1小时
+#PBS -l select=1:ngpus=1:ncpus=16:mem=32gb
+#PBS -l walltime=01:00:00
+
+# 切换到你的代码根目录
+cd /home/users/astar/ares/zhangxi1/scratch/dual_linucb
+
+# 加载CUDA模块（先确认版本是否存在）
+module load cuda/11.8.0
+
+# 激活虚拟环境
+conda activate dual_linucb_env
+
+# 调用执行脚本
+sh run_integrated.sh

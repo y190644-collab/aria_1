@@ -1,0 +1,7 @@
+data/cifar/data/dir/cifar-10-python.tar.gz 
+*.tar.gz 
+*.zip 
+__pycache__/ 
+*.pyc 
+*.log 
+.DS_Store 

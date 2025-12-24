@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -S /bin/bash
+#PBS -N integrated_train
+#PBS -j oe
+#PBS -l select=1:ngpus=1:ncpus=16:mem=115gb
+#PBS -l walltime=02:00:00
+
+echo "=== PBS作业信息 ==="
+echo "作业ID: $PBS_JOBID"
+echo "工作目录: $PBS_O_WORKDIR"
+echo "开始时间: $(date)"
+
+cd /home/users/astar/ares/zhangxi1/scratch/dual_linucb
+
+# 清理并加载模块
+module purge
+module load cuda/11.8.0
+module load gcc
+
+# 激活conda环境
+source ~/.bashrc
+conda activate dual_linucb_env
+
+# 设置Python路径
+export PYTHONPATH=/home/users/astar/ares/zhangxi1/scratch/dual_linucb/compression:$PYTHONPATH
+
+# 运行训练脚本
+echo "开始训练..." && date
+sh run_integrated.sh
+
+echo "训练完成" && date
